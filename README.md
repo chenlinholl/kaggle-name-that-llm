@@ -1,6 +1,12 @@
 # Kaggle 比赛 Name That LLM 的项目实践分享
 
-> **如何使用 Transformer 架构做文本分类任务**（单卡 T4 可运行实战 Notebook + 增强数据集）
+> **如何使用 Transformer 架构做文本分类任务**（16:9 演示 Slides + 单卡 T4 可运行实战 Notebook + 增强数据集）
+
+## 演示课件（Slides · 16:9）
+
+- **在线预览 / 下载 16:9 矢量 PDF（共 13 页，含第 6 页两种拆法展开）**：[`slides/name-llm-transformer-slides.pdf`](https://github.com/hansenz42/kaggle-name-that-llm/blob/main/slides/name-llm-transformer-slides.pdf)
+- **单文件交互式 HTML Slides（共 12 页，零外部依赖，支持键盘翻页 / `G` 目录 / `N` 演讲备注 / `F` 全屏）**：[`slides/name-llm-transformer-slides.html`](https://github.com/hansenz42/kaggle-name-that-llm/blob/main/slides/name-llm-transformer-slides.html)
+- **一键打包下载（HTML + PDF 离线压缩包）**：[`slides/name-llm-transformer-slides-bundle.zip`](https://github.com/hansenz42/kaggle-name-that-llm/raw/main/slides/name-llm-transformer-slides-bundle.zip)
 
 ## 一键在 Google Colab 打开（免费 T4 GPU 即可跑通）
 
@@ -10,18 +16,22 @@
 | **基线参考实现** | 一份可跑通的基线参考实现（并非唯一标准答案），已于 **Google Colab Tesla T4（14.6 GiB）** 用真实 `Qwen/Qwen3.5-4B-Base` 权重 0 报错跑通（峰值显存仅 **6.73 GiB**），附实测输出 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hansenz42/kaggle-name-that-llm/blob/main/notebooks/qwen35_4b_split_classifier_tutorial.ipynb) |
 
 > 打开 Colab 后请在顶部菜单选择：**代码执行程序 → 更改运行时类型 → `T4 GPU`**。  
-> **提交说明**：`qwen35_4b_split_classifier_tutorial.ipynb` 仅作**基线参考实现**，鼓励同学们在此基础上结合自己的想法做新的路径与尝试（不限具体方向，如调整抽层组合、池化方式、分类头结构、微调策略或更换模型等），最终提交一份包含实验记录与输出的 `.ipynb` 即可。
+> **提交说明**：`qwen35_4b_split_classifier_tutorial.ipynb` 仅作**基线参考实现**，鼓励同学们在此基础上结合课件第 11 页的「下一步可行方向」或自己的想法做新的路径与尝试（不限具体方向，如 Attention Pooling、层次化路由头、跨架构底座、对比损失/蒸馏等），最终提交一份包含实验记录与输出的 `.ipynb` 即可。
 
 ## 仓库目录结构
 
 ```text
 kaggle-name-that-llm/
+├── slides/
+│   ├── name-llm-transformer-slides.pdf            # 16:9 矢量演示文稿 PDF（13 页）
+│   ├── name-llm-transformer-slides.html           # 16:9 交互式网页 Slides（12 页，含演讲备注）
+│   └── name-llm-transformer-slides-bundle.zip     # HTML + PDF 一键打包下载
 ├── notebooks/
-│   ├── qwen35_4b_split_classifier_exercise.ipynb   # 学员动手练习版（6 处 TODO + 自动自检）
-│   └── qwen35_4b_split_classifier_tutorial.ipynb   # 基线参考实现（附 Colab T4 实测输出）
+│   ├── qwen35_4b_split_classifier_exercise.ipynb  # 学员动手练习版（6 处 TODO + 自动自检）
+│   └── qwen35_4b_split_classifier_tutorial.ipynb  # 基线参考实现（附 Colab T4 实测输出）
 └── data/
-    ├── v2.csv                                      # 增强数据集 V2 (R2.2)：18 模型 × 127 题 = 2,286 条
-    └── README.md                                   # 增强数据集采集方式、字段说明与 CC-BY-SA-4.0 许可
+    ├── v2.csv                                     # 增强数据集 V2 (R2.2)：18 模型 × 127 题 = 2,286 条
+    └── README.md                                  # 增强数据集采集方式、字段说明与 CC-BY-SA-4.0 许可
 ```
 
 ## 如何在 Notebook 中直接加载增强数据集？
