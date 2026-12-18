@@ -44,6 +44,10 @@ CFG["data_csv"] = "https://raw.githubusercontent.com/hansenz42/kaggle-name-that-
 
 （按 `prompt_id` 自动执行防泄漏切分，单卡 T4 即可跑起完整 18 分类实验；如需使用官方竞赛数据 `train.csv`，请前往 [Kaggle 竞赛主页](https://www.kaggle.com/competitions/name-that-llm) 下载。）
 
+## 后续安排
+
+- **国产算力卡训练平台适配**：当前实战 Notebook 默认已在 Google Colab Tesla T4 上验证跑通；后续计划将训练代码与环境配置更新适配至**国产卡训练平台**（含国产加速卡设备适配、国内模型下载镜像支持及完整跑通示例），方便同学在国内算力环境下直接复现与开展新尝试。
+
 ## 参考资料来源
 
 - **前 24 层截断与多中间层思路参考（Two-Stage LoRA）**：<https://www.kaggle.com/code/nishantdahal/two-stage-lora-on-the-public-pool>
