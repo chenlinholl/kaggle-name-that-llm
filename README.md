@@ -7,9 +7,10 @@
 | 版本 | 说明 | 一键打开 |
 | :--- | :--- | :--- |
 | **学员动手练习版** | 聚焦「隐藏层引出 + 接分类头」，含 **6 处核心架构 TODO 挖空、分步引导与自动自检断言** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hansenz42/kaggle-name-that-llm/blob/main/notebooks/qwen35_4b_split_classifier_exercise.ipynb) |
-| **完整参考答案版** | 完整代码，已于 **Google Colab Tesla T4（14.6 GiB）** 用真实 `Qwen/Qwen3.5-4B-Base` 权重 0 报错跑通（峰值显存仅 **6.73 GiB**），附实测输出 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hansenz42/kaggle-name-that-llm/blob/main/notebooks/qwen35_4b_split_classifier_tutorial.ipynb) |
+| **基线参考实现** | 一份可跑通的基线参考实现（并非唯一标准答案），已于 **Google Colab Tesla T4（14.6 GiB）** 用真实 `Qwen/Qwen3.5-4B-Base` 权重 0 报错跑通（峰值显存仅 **6.73 GiB**），附实测输出 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hansenz42/kaggle-name-that-llm/blob/main/notebooks/qwen35_4b_split_classifier_tutorial.ipynb) |
 
-> 打开 Colab 后请在顶部菜单选择：**代码执行程序 → 更改运行时类型 → `T4 GPU`**。
+> 打开 Colab 后请在顶部菜单选择：**代码执行程序 → 更改运行时类型 → `T4 GPU`**。  
+> **提交说明**：`qwen35_4b_split_classifier_tutorial.ipynb` 仅作**基线参考实现**，鼓励同学们在此基础上结合自己的想法做新的路径与尝试（不限具体方向，如调整抽层组合、池化方式、分类头结构、微调策略或更换模型等），最终提交一份包含实验记录与输出的 `.ipynb` 即可。
 
 ## 仓库目录结构
 
@@ -17,7 +18,7 @@
 kaggle-name-that-llm/
 ├── notebooks/
 │   ├── qwen35_4b_split_classifier_exercise.ipynb   # 学员动手练习版（6 处 TODO + 自动自检）
-│   └── qwen35_4b_split_classifier_tutorial.ipynb   # 完整参考答案版（附 Colab T4 实测输出）
+│   └── qwen35_4b_split_classifier_tutorial.ipynb   # 基线参考实现（附 Colab T4 实测输出）
 └── data/
     ├── v2.csv                                      # 增强数据集 V2 (R2.2)：18 模型 × 127 题 = 2,286 条
     └── README.md                                   # 增强数据集采集方式、字段说明与 CC-BY-SA-4.0 许可
